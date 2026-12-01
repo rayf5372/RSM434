@@ -1,21 +1,4 @@
-"""RSM434 ALGO2e v3: forecast-driven market maker.
-
-Run from the notebook (RSM434_Algo2e.ipynb) or directly:  python algo2e.py
-
-What changed from v2, and why (the notebook's first cell has the evidence):
-  * Quotes centre on a short-horizon forecast of the mid, not on the current microprice. The stocks
-    behave differently: RY's mid snaps back within seconds after every swing, while CNR and AC keep
-    moving for a second or two. v2 re-centred on every move, so it bought RY's spikes back at the top.
-  * RY gets most of the position budget and a four-deep ladder that is filled by the sweeps that revert.
-    In crowded rooms CNR is marginal and AC loses for market makers, so CNR is small and AC is off.
-  * The forecast is checked against what actually happens during the run. If it stops predicting, its
-    weight falls to zero and the algo degrades to a plain inventory-skewed market maker.
-  * Limit fines cannot happen by construction: open orders are read before positions, every resting
-    share counts against the cap, and a replacement order waits for the next position read.
-  * RIT allows 100 requests a second per trader. A client-side token bucket keeps us under it, so the
-    loop never stalls on HTTP 429, and a ticker trades on whatever reads succeeded this cycle.
-  * Every live run is recorded to runs/ so the forecast can be refitted on our own data.
-"""
+"""RSM434 ALGO2e by Group 5"""
 import base64
 import gzip
 import json
@@ -35,10 +18,10 @@ BASE_URL = 'http://flserver.rotman.utoronto.ca:16585/v1'
 USERNAME = '1010264928'
 PASSWORD = 'fa'
 
-# ---- case constants (case brief); fee and rebate are replaced by the server's values once the case is live
+# ---- case constants 
 TICKERS = ('CNR', 'RY', 'AC')
-TRADING_FEE = {'CNR': 0.0027, 'RY': -0.0014, 'AC': 0.0015}   # $/share on every fill
-LIMIT_REBATE = {'CNR': 0.0050, 'RY': -0.0034, 'AC': 0.0026}  # $/share paid on top for passive fills
+TRADING_FEE = {'CNR': 0.0027, 'RY': -0.0014, 'AC': 0.0015}
+LIMIT_REBATE = {'CNR': 0.0050, 'RY': -0.0034, 'AC': 0.0026}
 TICK, MAXQ, GROSS_LIMIT = 0.01, 5000, 25000
 
 # ---- strategy, per ticker. Prices and edges are in ticks.
@@ -633,7 +616,7 @@ def main():
 
 
 # =====================================================================================================
-# Report (read-only, after the case)
+# Report
 # =====================================================================================================
 def _pct(xs, p):
     xs = sorted(xs)

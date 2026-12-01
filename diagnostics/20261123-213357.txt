@@ -1,0 +1,40 @@
+ALGO2e v2  tick 0/300  STOPPED
+trader 1010264928   NLV 547,973.74   fines 0.00
+
+          pos    realized  unrealized      volume
+CNR         0   112327.09        0.00    10237426
+RY          0   435646.65        0.00    74576389
+AC          0        0.00        0.00     4874700
+
+  ticker      type                    n         cash
+  CNR         COMMISSION           2094    -10684.85
+  CNR         LIMIT_REBATE         1791     17798.72
+  CNR         ORDER                2094    105213.21
+  RY          COMMISSION           3829     20925.67
+  RY          LIMIT_REBATE         3387    -47068.44
+  RY          ORDER                3829    461789.42
+
+cycles 3435  missed 0  book misses 0  HTTP 429 0  sent 8310  cancels 4175  held 190
+cycle ms  median 87  p95 131  max 328
+  GET case                 n    483  p50     5 ms  p95    16 ms  429     0  failed    5
+  GET orders               n   3435  p50     5 ms  p95    13 ms  429     0  failed    0
+  GET securities           n   3436  p50     5 ms  p95    12 ms  429     0  failed    0
+  GET securities/book      n  10305  p50     5 ms  p95    14 ms  429     0  failed    0
+  GET trader               n      2  p50     4 ms  p95    37 ms  429     0  failed    0
+  GET transactions         n      1  p50   194 ms  p95   194 ms  429     0  failed    0
+  POST commands/cancel     n   1979  p50     5 ms  p95    11 ms  429     0  failed    1
+  POST orders              n   8310  p50     5 ms  p95    12 ms  429     0  failed    0
+
+forecast gain at the end: CNR 0.12  RY 0.84  AC 0.00
+path (tick, P&L, positions)
+    0       +0.00   CNR     +0  RY     +0  AC     +0
+   30   +66911.70   CNR   +500  RY  +1850  AC     +0
+   60  +120605.44   CNR  -2000  RY  -5400  AC     +0
+   90  +169299.70   CNR  +4000  RY  +7600  AC     +0
+  120  +217703.49   CNR  +3600  RY -10000  AC     +0
+  150  +265263.93   CNR  -3900  RY -20000  AC     +0
+  180  +333313.19   CNR  +1900  RY  +7900  AC     +0
+  210  +396401.25   CNR  -2100  RY  +9500  AC     +0
+  240  +447577.88   CNR  +2100  RY +17000  AC     +0
+  270  +501256.41   CNR  +4000  RY +20000  AC     +0
+  299  +547973.74   CNR     +0  RY     +0  AC     +0
